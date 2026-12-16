@@ -40,3 +40,30 @@ async def test_mention_runs_the_agent_without_a_user_token(run_agent):
     assert agent_input == "is there a runbook for deploys?"
     assert deps.user_token is None
     streamer.append.assert_called_once_with(markdown_text="Here's the runbook.")
+
+
+@pytest.mark.asyncio
+@patch("listeners.events.app_mentioned.run_agent", new_callable=AsyncMock)
+async def test_ignores_mentions_from_bots(run_agent):
+    say = AsyncMock()
+    say_stream = AsyncMock()
+    set_status = AsyncMock()
+
+    await handle_app_mentioned(
+        client=Mock(AsyncWebClient),
+        context=Mock(AsyncBoltContext),
+        event={
+            "bot_id": "B456",
+            "text": "<@B123> can you check this?",
+            "ts": "1700000000.000100",
+        },
+        logger=test_logger,
+        say=say,
+        say_stream=say_stream,
+        set_status=set_status,
+    )
+
+    run_agent.assert_not_called()
+    say.assert_not_called()
+    say_stream.assert_not_called()
+    set_status.assert_not_called()
