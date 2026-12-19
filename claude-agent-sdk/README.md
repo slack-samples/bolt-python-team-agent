@@ -186,7 +186,7 @@ slack run
 #### Terminal
 
 ```sh
-python3 app.py
+python app.py
 ```
 
 </details>
@@ -270,7 +270,7 @@ Replace `your-subdomain` in `SLACK_REDIRECT_URI` with your ngrok subdomain.
 5. Start the app:
 
 ```sh
-python3 app_oauth.py
+python app_oauth.py
 ```
 
 6. Click the install URL printed in the terminal to install the app to your workspace via OAuth.
